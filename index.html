@@ -1,11 +1,48 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zeco Loans - Quick Cash Loans in Kenya</title>
-<style>body{font-family:Arial;margin:0;background:#f0f9f0}.h{background:#0d8a3e;color:#fff;padding:18px;text-align:center;font-size:24px;font-weight:bold}.hero{padding:20px;text-align:center}.hero h1{color:#0a4d22}.card{background:#fff;margin:15px;border-radius:15px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.1)}input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}.btn{background:#0d8a3e;color:#fff;border:none;padding:15px;width:100%;border-radius:10px;font-size:18px;font-weight:bold}.f{text-align:center;font-size:12px;color:#666;padding:20px}</style></head>
-<body><div class="h">Z Zeco Loans</div>
-<div class="hero"><h1>Quick Cash Loans in Kenya</h1><p>Fast. Secure. Paid out via M-Pesa. 91-180 days repayment.</p></div>
-<div class="card"><h2>Loan Calculator</h2><p>Amount: <b id="t">KES 15,000</b></p><input type="range" min="1000" max="50000" step="1000" value="15000" style="width:100%" id="amt" oninput="u()"><p style="display:flex;justify-content:space-between"><span>KES 1,000</span><span>KES 50,000</span></p><p>Repay: <b id="r">KES 16,650 in 120 days</b></p></div>
-<div class="card"><h2>Apply Now</h2><input id="n" placeholder="Full Name"><input id="p" placeholder="M-Pesa Number 0712345678"><select id="a"><option>KES 1,000</option><option>KES 5,000</option><option selected>KES 15,000</option><option>KES 50,000</option></select><button class="btn" onclick="go()">Continue & Apply Now</button><p style="text-align:center;font-size:13px">No hidden fees • Instant M-Pesa payout</p></div>
-<div class="card" style="text-align:center"><h3>Why choose Zeco Loans?</h3><p>✅ M-Pesa Payout | 🔒 Safe & Secure | ⚡ Fast Approval</p></div>
-<div class="f">© 2026 Zeco Loans • Licensed by Central Bank of Kenya</div>
-<script>function u(){let v=document.getElementById('amt').value;document.getElementById('t').innerText='KES '+Number(v).toLocaleString();document.getElementById('r').innerText='KES '+Math.round(v*1.11).toLocaleString()+' in 120 days';}function go(){let n=document.getElementById('n').value,p=document.getElementById('p').value,a=document.getElementById('a').value;if(!n||!p){alert('Enter name and M-Pesa');return;}let m=`Hello Zeco Loans, I am ${n}, M-Pesa ${p}, I want loan ${a}`;window.open(`https://t.me/zecoloans?text=${encodeURIComponent(m)}`);;}</script></body></html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeco Loans - Instant Loans Kenya</title>
+<style>body{font-family:Arial;background:#f8fafc;margin:0;padding:20px} .card{max-width:420px;margin:auto;background:white;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.1)} h1{text-align:center;color:#16a34a} input,select{width:100%;padding:14px;margin:8px 0;border:2px solid #e2e8f0;border-radius:12px;box-sizing:border-box;font-size:16px} .range{width:100%} .fee{font-weight:bold;text-align:center;background:#f0fdf4;padding:12px;border-radius:10px;margin:10px 0} button{width:100%;background:#16a34a;color:white;border:none;padding:16px;border-radius:12px;font-size:18px;font-weight:800} .small{text-align:center;color:#666;font-size:13px;margin-top:10px}</style>
+</head><body>
+<div class="card">
+<h1>💰 Zeco Loans</h1>
+<p style="text-align:center">Instant M-Pesa Loans 1K - 400K</p>
+<label>Your Full Name</label>
+<input id="name" placeholder="e.g Festus Kipkemoi">
+<label>M-Pesa Number</label>
+<input id="phone" placeholder="07XXXXXXXX" type="tel">
+<label>Loan Amount: <b id="amtLabel">KSh 10,000</b></label>
+<input type="range" id="amount" min="1000" max="400000" step="1000" value="10000" class="range" oninput="updateFee()">
+<div class="fee" id="feeBox">Activation Fee: KSh 500</div>
+<button onclick="go()">Continue & Apply via Telegram ✈️</button>
+<div class="small">You will be redirected to Telegram @zecoloans<br>Fee is sent to 0706718440</div>
+</div>
+
+<div id="payPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
+<div style="background:white;border-radius:20px;padding:25px;max-width:400px;width:100%;text-align:center;">
+<h2 style="margin:0;color:#16a34a;">✅ Pre-Approved!</h2>
+<p style="color:#666;">Pay activation fee to get loan in 5 mins</p>
+<div style="background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;padding:15px;margin:15px 0;">
+<div style="font-size:13px;color:#666;">ACTIVATION FEE</div>
+<div id="feeAmount" style="font-size:32px;font-weight:900;">KSh 500</div>
+<div>Loan: <b id="loanShow">KSh 10,000</b></div>
+<div style="margin-top:10px;">Send Money to:</div>
+<div style="font-size:28px;font-weight:900;color:#16a34a;">0706718440</div>
+<div style="font-size:13px;">Festus Kipkemoi Rotich</div>
+</div>
+<div style="text-align:left;background:#fffbeb;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;">
+1. M-Pesa > Send Money<br>2. Enter <b>0706718440</b><br>3. Enter KSh <span id="feeAmount2">500</span><br>4. Enter PIN & Send<br>5. Tap below after paying
+</div>
+<button onclick="goTelegram()" style="width:100%;background:#0088cc;color:white;border:none;padding:15px;border-radius:12px;font-weight:800;font-size:16px;margin-top:15px;">I Have Paid - Continue ✈️</button>
+<button onclick="document.getElementById('payPopup').style.display='none'" style="width:100%;background:none;border:none;color:#888;padding:10px;">Cancel</button>
+</div>
+</div>
+
+<script>
+function getFee(a){if(a<=10000)return 500;if(a<=20000)return 1000;if(a<=30000)return 1500;if(a<=50000)return 2500;if(a<=100000)return 5000;if(a<=200000)return 10000;return 20000;}
+let lastMessage="";
+function updateFee(){let a=document.getElementById('amount').value;document.getElementById('amtLabel').innerText='KSh '+Number(a).toLocaleString();document.getElementById('feeBox').innerText='Activation Fee: KSh '+getFee(a);}
+function go(){let n=document.getElementById('name').value;let p=document.getElementById('phone').value;let a=document.getElementById('amount').value;if(!n||!p){alert('Enter name and M-Pesa number');return;}let fee=getFee(a);let m=`New Loan Application - Zeco Loans\nName: ${n}\nPhone: ${p}\nLoan: KSh ${Number(a).toLocaleString()}\nActivation Fee: KSh ${fee} - To 0706718440`;document.getElementById('feeAmount').innerText='KSh '+fee;document.getElementById('feeAmount2').innerText=fee;document.getElementById('loanShow').innerText='KSh '+Number(a).toLocaleString();lastMessage=m;document.getElementById('payPopup').style.display='flex';}
+function goTelegram(){window.open(`https://t.me/zecoloans?text=${encodeURIComponent(lastMessage)}`);}
+updateFee();
+</script>
+</body></html>
